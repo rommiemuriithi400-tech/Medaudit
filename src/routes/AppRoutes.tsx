@@ -11,6 +11,7 @@ import Architecture from "../pages/Architecture";
 import Documentation from "../pages/Documentation";
 import Contact from "../pages/Contact";
 
+// Authentication
 import Login from "../pages/auth/Login";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import Dashboard from "../pages/dashboard/Dashboard";
