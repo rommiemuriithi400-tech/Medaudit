@@ -1,10 +1,17 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import AppRoutes from "./routes/AppRoutes";
-import "./index.css";
+import { Toaster } from "react-hot-toast";
 
+import "./index.css";
+import App from "./App";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <AppRoutes />
+
+    <App />
+    <Toaster
+      position="top-right"
+      reverseOrder={false}
+    />
   </React.StrictMode>
 );
