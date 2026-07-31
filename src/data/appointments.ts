@@ -1,0 +1,38 @@
+export const appointments = [
+  {
+    id: "APT-001",
+    patient: "Grace Wanjiku",
+    doctor: "Dr. Peter Kamau",
+    department: "Cardiology",
+    date: "2026-08-01",
+    time: "09:00",
+    status: "Confirmed",
+  },
+  {
+    id: "APT-002",
+    patient: "James Mwangi",
+    doctor: "Dr. Mary Achieng",
+    department: "Paediatrics",
+    date: "2026-08-01",
+    time: "09:30",
+    status: "Waiting",
+  },
+  {
+    id: "APT-003",
+    patient: "Faith Njeri",
+    doctor: "Dr. John Mutiso",
+    department: "Surgery",
+    date: "2026-08-01",
+    time: "10:15",
+    status: "Completed",
+  },
+  {
+    id: "APT-004",
+    patient: "Samuel Otieno",
+    doctor: "Dr. Peter Kamau",
+    department: "Cardiology",
+    date: "2026-08-01",
+    time: "11:00",
+    status: "Cancelled",
+  },
+];

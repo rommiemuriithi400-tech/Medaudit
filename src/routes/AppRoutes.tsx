@@ -31,6 +31,7 @@ import AuditLogs from "../pages/dashboard/AuditLogs";
 import Reports from "../pages/dashboard/Reports";
 import Settings from "../pages/dashboard/Settings";
 import Doctors from "../pages/dashboard/Doctors";
+import DoctorProfile from "../pages/dashboard/DoctorProfile";
 
 const AppRoutes = () => {
   return (
@@ -59,7 +60,7 @@ const AppRoutes = () => {
         {/* ================= Hospital Dashboard ================= */}
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-
+          <Route path="/doctor/:id" element={<DoctorProfile/>} />
           <Route path="/patients" element={<Patients />} />
           <Route path="/doctors"  element={<Doctors/>} />
           <Route path="/appointments" element={<Appointments />} />

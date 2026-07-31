@@ -1,9 +1,13 @@
 import { UserPlus } from "lucide-react";
 
+import DoctorStats from "../../components/doctors/DoctorStats";
+import DoctorSearch from "../../components/doctors/DoctorSearch";
+import DoctorTable from "../../components/doctors/DoctorTable";
+
 const Doctors = () => {
   return (
     <div className="space-y-8">
-      {/* Header */}
+
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-black text-slate-900">
@@ -11,7 +15,7 @@ const Doctors = () => {
           </h1>
 
           <p className="mt-2 text-slate-500">
-            Manage doctors, specialties and availability.
+            Manage doctors, specialties, departments and schedules.
           </p>
         </div>
 
@@ -21,16 +25,12 @@ const Doctors = () => {
         </button>
       </div>
 
-      <div className="rounded-3xl bg-white p-12 text-center shadow">
-        <h2 className="text-2xl font-bold text-slate-800">
-          Doctors Module
-        </h2>
+      <DoctorStats />
 
-        <p className="mt-3 text-slate-500">
-          This module will manage doctors, departments, schedules,
-          consultations and performance analytics.
-        </p>
-      </div>
+      <DoctorSearch />
+
+      <DoctorTable />
+
     </div>
   );
 };
