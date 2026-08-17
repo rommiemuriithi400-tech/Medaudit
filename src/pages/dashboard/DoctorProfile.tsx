@@ -1,78 +1,368 @@
-import { useParams } from "react-router-dom";
-import { doctors } from "../../data/doctors";
 import {
+  ArrowLeft,
   Mail,
   Phone,
-  Building2,
-  GraduationCap,
-  Users,
+  MapPin,
+  Stethoscope,
   CalendarDays,
-  Award,
   BadgeCheck,
+  BriefcaseMedical,
 } from "lucide-react";
 
+import { useNavigate, useParams } from "react-router-dom";
+
+import { doctors } from "../../data/doctors";
+
 const DoctorProfile = () => {
-  const { id }= useParams();
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-const doctor = doctors.find((doc) => doc.id === id);
-
-if(!doctor) {
-  return(
-    <div className="rounded-3xl bg-white p-12 text-centre shadow">
-      <h2 className="text-3xl font-bold">
-        Doctor Not Found
-      </h2>
-
-      <p className="mt-3 text-slate-500">
-        The requested doctor does not exist
-      </p>
-    </div>
+  const doctor = doctors.find(
+    (item) => item.id === id
   );
-}
+
+  /*
+   * Doctor not found
+   */
+
+  if (!doctor) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="rounded-3xl bg-white p-10 text-center shadow">
+
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100">
+            <Stethoscope
+              size={30}
+              className="text-red-600"
+            />
+          </div>
+
+          <h1 className="mt-5 text-2xl font-black text-slate-900">
+            Doctor Not Found
+          </h1>
+
+          <p className="mt-2 text-slate-500">
+            The doctor you are looking for does not exist.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => navigate("/doctors")}
+            className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+          >
+            Back to Doctors
+          </button>
+
+        </div>
+      </div>
+    );
+  }
+
+  /*
+   * Status styles
+   */
+
+  const statusStyle =
+    doctor.status === "On Duty"
+      ? "bg-blue-100 text-blue-700"
+      : doctor.status === "Available"
+      ? "bg-green-100 text-green-700"
+      : doctor.status === "On Leave"
+      ? "bg-yellow-100 text-yellow-700"
+      : "bg-slate-200 text-slate-700";
+
+  /*
+   * Initials
+   */
+
+  const initials = `${doctor.firstName.charAt(
+    0
+  )}${doctor.lastName.charAt(0)}`;
 
   return (
     <div className="space-y-8">
 
-      {/* Profile Header */}
-      <div className="rounded-3xl bg-white p-8 shadow">
+      {/* =========================
+          BACK BUTTON
+      ========================= */}
 
-        <div className="flex flex-col gap-8 lg:flex-row">
+      <button
+        type="button"
+        onClick={() => navigate("/doctors")}
+        className="flex items-center gap-2 rounded-xl px-4 py-2 font-semibold text-slate-600 transition hover:bg-white hover:text-blue-600"
+      >
+        <ArrowLeft size={20} />
+        Back to Doctors
+      </button>
 
-          <div className="flex h-36 w-36 items-center justify-center rounded-full bg-blue-100 text-5xl font-bold text-blue-700">
-            {doctor.firstName[0]}
-            {doctor.lastName[0]}
-          </div>
+      {/* =========================
+          PROFILE HEADER
+      ========================= */}
 
-          <div className="flex-1">
+      <div className="overflow-hidden rounded-3xl bg-white shadow">
 
-            <h1 className="text-4xl font-black">
-              Dr.{doctor.firstName} {doctor.lastName}
-            </h1>
+        {/* Cover */}
 
-            <p className="mt-2 text-slate-500">
-              {doctor.specialty}
-            </p>
+        <div className="h-32 bg-gradient-to-r from-blue-600 to-blue-800" />
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="px-6 pb-8 md:px-8">
 
-              <div className="flex items-center gap-3">
-                <Mail className="text-blue-600" />
-                {doctor.email}
+          <div className="-mt-16 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+
+            {/* Doctor */}
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+
+              <div className="flex h-32 w-32 items-center justify-center rounded-3xl border-8 border-white bg-blue-100 text-4xl font-black text-blue-600 shadow">
+                {initials}
               </div>
 
-              <div className="flex items-center gap-3">
-                <Phone className="text-blue-600" />
-                {doctor.phone}
+              <div className="pb-2">
+
+                <h1 className="text-3xl font-black text-slate-900">
+                  Dr. {doctor.firstName}{" "}
+                  {doctor.lastName}
+                </h1>
+
+                <p className="mt-1 text-lg text-slate-500">
+                  {doctor.specialty}
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+
+                  <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
+                    {doctor.department}
+                  </span>
+
+                  <span
+                    className={`rounded-full px-3 py-1 text-sm font-semibold ${statusStyle}`}
+                  >
+                    {doctor.status}
+                  </span>
+
+                </div>
+
               </div>
 
-              <div className="flex items-center gap-3">
-                <Building2 className="text-blue-600" />
-                {doctor.department}
-              </div>
+            </div>
 
-              <div className="flex items-center gap-3">
-                <BadgeCheck className="text-blue-600" />
+            {/* License */}
+
+            <div className="rounded-2xl bg-slate-50 p-4">
+
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                License Number
+              </p>
+
+              <p className="mt-1 font-bold text-slate-800">
                 {doctor.licenseNumber}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* =========================
+          INFORMATION GRID
+      ========================= */}
+
+      <div className="grid gap-6 lg:grid-cols-3">
+
+        {/* Contact */}
+
+        <div className="rounded-3xl bg-white p-6 shadow">
+
+          <div className="flex items-center gap-3">
+
+            <div className="rounded-xl bg-blue-100 p-3">
+              <Phone
+                size={22}
+                className="text-blue-600"
+              />
+            </div>
+
+            <h2 className="text-xl font-black text-slate-900">
+              Contact
+            </h2>
+
+          </div>
+
+          <div className="mt-6 space-y-5">
+
+            <div className="flex items-start gap-3">
+
+              <Phone
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div>
+                <p className="text-sm text-slate-400">
+                  Phone
+                </p>
+
+                <p className="font-semibold text-slate-700">
+                  {doctor.phone}
+                </p>
+              </div>
+
+            </div>
+
+            <div className="flex items-start gap-3">
+
+              <Mail
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div className="min-w-0">
+
+                <p className="text-sm text-slate-400">
+                  Email
+                </p>
+
+                <p className="break-all font-semibold text-slate-700">
+                  {doctor.email}
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Professional Information */}
+
+        <div className="rounded-3xl bg-white p-6 shadow">
+
+          <div className="flex items-center gap-3">
+
+            <div className="rounded-xl bg-emerald-100 p-3">
+              <BriefcaseMedical
+                size={22}
+                className="text-emerald-600"
+              />
+            </div>
+
+            <h2 className="text-xl font-black text-slate-900">
+              Professional
+            </h2>
+
+          </div>
+
+          <div className="mt-6 space-y-5">
+
+            <div className="flex items-start gap-3">
+
+              <Stethoscope
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div>
+
+                <p className="text-sm text-slate-400">
+                  Specialty
+                </p>
+
+                <p className="font-semibold text-slate-700">
+                  {doctor.specialty}
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="flex items-start gap-3">
+
+              <BadgeCheck
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div>
+
+                <p className="text-sm text-slate-400">
+                  Experience
+                </p>
+
+                <p className="font-semibold text-slate-700">
+                  {doctor.experience} years
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Location */}
+
+        <div className="rounded-3xl bg-white p-6 shadow">
+
+          <div className="flex items-center gap-3">
+
+            <div className="rounded-xl bg-purple-100 p-3">
+              <MapPin
+                size={22}
+                className="text-purple-600"
+              />
+            </div>
+
+            <h2 className="text-xl font-black text-slate-900">
+              Location
+            </h2>
+
+          </div>
+
+          <div className="mt-6 space-y-5">
+
+            <div className="flex items-start gap-3">
+
+              <MapPin
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div>
+
+                <p className="text-sm text-slate-400">
+                  Consultation Room
+                </p>
+
+                <p className="font-semibold text-slate-700">
+                  Room {doctor.room}
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="flex items-start gap-3">
+
+              <CalendarDays
+                size={19}
+                className="mt-1 text-slate-400"
+              />
+
+              <div>
+
+                <p className="text-sm text-slate-400">
+                  Department
+                </p>
+
+                <p className="font-semibold text-slate-700">
+                  {doctor.department}
+                </p>
+
               </div>
 
             </div>
@@ -83,135 +373,56 @@ if(!doctor) {
 
       </div>
 
-      {/* Statistics */}
+      {/* =========================
+          BIOGRAPHY
+      ========================= */}
 
-      <div className="grid gap-6 md:grid-cols-4">
+      <div className="rounded-3xl bg-white p-6 shadow md:p-8">
 
-        <div className="rounded-3xl bg-white p-6 shadow">
-          <Users className="mb-4 text-blue-600" />
-          <h3 className="text-slate-500">
-            Patients
-          </h3>
-          <p className="text-4xl font-black">
-            {doctor.patients}
-          </p>
+        <div className="flex items-center gap-3">
+
+          <div className="rounded-xl bg-blue-100 p-3">
+            <Stethoscope
+              size={22}
+              className="text-blue-600"
+            />
+          </div>
+
+          <h2 className="text-xl font-black text-slate-900">
+            Professional Biography
+          </h2>
+
         </div>
 
-        <div className="rounded-3xl bg-white p-6 shadow">
-          <CalendarDays className="mb-4 text-green-600" />
-          <h3 className="text-slate-500">
-            {doctor.patients}
-          </h3>
-          <p className="text-4xl font-black">
-            16
-          </p>
-        </div>
-
-        <div className="rounded-3xl bg-white p-6 shadow">
-          <GraduationCap className="mb-4 text-purple-600" />
-          <h3 className="text-slate-500">
-            Experience
-          </h3>
-          <p className="text-4xl font-black">
-            {doctor.experience} yrs
-          </p>
-        </div>
-
-        <div className="rounded-3xl bg-white p-6 shadow">
-          <Award className="mb-4 text-orange-600" />
-          <h3 className="text-slate-500">
-            Rating
-          </h3>
-          <p className="text-4xl font-black">
-            4.9
-          </p>
-        </div>
+        <p className="mt-5 leading-7 text-slate-600">
+          {doctor.bio ||
+            "No professional biography has been added for this doctor yet."}
+        </p>
 
       </div>
 
-      {/* Two Column */}
+      {/* =========================
+          ACTIONS
+      ========================= */}
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
 
-        {/* Schedule */}
+        <button
+          type="button"
+          onClick={() => navigate("/appointments")}
+          className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          <CalendarDays size={19} />
+          View Appointments
+        </button>
 
-        <div className="rounded-3xl bg-white p-8 shadow">
-
-          <h2 className="mb-6 text-2xl font-bold">
-            Weekly Schedule
-          </h2>
-
-          <div className="space-y-4">
-
-            <div className="flex justify-between">
-              <span>Monday</span>
-              <span>08:00 - 17:00</span>
-            </div>
-
-            <div className="flex justify-between">
-              <span>Tuesday</span>
-              <span>08:00 - 17:00</span>
-            </div>
-
-            <div className="flex justify-between">
-              <span>Wednesday</span>
-              <span>08:00 - 17:00</span>
-            </div>
-
-            <div className="flex justify-between">
-              <span>Thursday</span>
-              <span>08:00 - 17:00</span>
-            </div>
-
-            <div className="flex justify-between">
-              <span>Friday</span>
-              <span>08:00 - 15:00</span>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Recent Consultations */}
-
-        <div className="rounded-3xl bg-white p-8 shadow">
-
-          <h2 className="mb-6 text-2xl font-bold">
-            Recent Consultations
-          </h2>
-
-          <div className="space-y-5">
-
-            <div className="border-b pb-4">
-              <p className="font-semibold">
-                Grace Wanjiku
-              </p>
-              <p className="text-sm text-slate-500">
-                Hypertension Review
-              </p>
-            </div>
-
-            <div className="border-b pb-4">
-              <p className="font-semibold">
-                James Mwangi
-              </p>
-              <p className="text-sm text-slate-500">
-                Cardiac Assessment
-              </p>
-            </div>
-
-            <div>
-              <p className="font-semibold">
-                Faith Njeri
-              </p>
-              <p className="text-sm text-slate-500">
-                ECG Follow-up
-              </p>
-            </div>
-
-          </div>
-
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate("/doctors")}
+          className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+        >
+          Back to Doctor Directory
+        </button>
 
       </div>
 

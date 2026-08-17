@@ -22,3 +22,26 @@ a {
 button {
   cursor: pointer;
 }
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition;
+  }
+
+  .form-input:focus {
+    @apply border-blue-500 ring-2 ring-blue-100;
+  }
+}
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(226 232 240);
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: rgb(59 130 246);
+  box-shadow: 0 0 0 3px rgb(219 234 254);
+}
